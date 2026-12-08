@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoop Land Draft</title>
+<style>
+:root{--bg:#090a0e;--card:#12141b;--card2:#171a23;--line:#252a38;--text:#eef0f6;--muted:#9aa3b8;--faint:#69718a;--acc:#d7192d;--acc2:#ffb020;--blue:#5aa2ff;--live:#ff3b4e;--ok:#3bd17a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(900px 400px at 15% -10%,#2a0b10 0,transparent 60%),var(--bg)}
+a{color:var(--blue);text-decoration:none}button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 18px 60px}
+.top{display:flex;align-items:center;gap:16px;padding:14px 0 12px;border-bottom:2px solid var(--acc);margin-bottom:18px}
+.logo{font-weight:900;font-style:italic;font-size:26px;letter-spacing:-.02em;color:#fff;text-transform:uppercase;line-height:1}.logo i{color:var(--acc);font-style:italic}
+.logo small{display:block;font-size:10px;letter-spacing:.28em;font-weight:700;color:var(--muted);font-style:normal;margin-top:3px}
+.top .sp{flex:1}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--muted);background:var(--card)}
+.dotc{width:8px;height:8px;border-radius:50%;background:var(--faint)}.dotc.on{background:var(--ok)}.dotc.warn{background:var(--acc2)}.dotc.off{background:var(--live)}
+h1,h2,h3{margin:0;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:30px}h3{font-size:14px;letter-spacing:.06em}
+.hero{padding:26px 0 10px}.hero p{color:var(--muted);max-width:640px;margin:8px 0 0;font-size:15px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(215,25,45,.14),transparent 55%)}
+.ch h3:before{content:"";display:inline-block;width:8px;height:14px;background:var(--acc);margin-right:9px;transform:skewX(-14deg);vertical-align:-2px}
+.pad{padding:16px}.muted{color:var(--muted)}.faint{color:var(--faint)}small{font-size:12px}
+label.f{display:block;margin:0 0 12px}label.f>span{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;font-weight:700}
+.in{width:100%;background:#0c0e14;border:1px solid var(--line);border-radius:8px;padding:9px 11px;outline:none}.in:focus{border-color:var(--acc)}
+select.in{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--card2);border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:700;transition:.12s}
+.btn:hover{border-color:#3a4258;background:#1d212c}.btn.go{background:var(--acc);border-color:var(--acc);color:#fff;text-transform:uppercase;letter-spacing:.05em;font-style:italic;font-weight:900}.btn.go:hover{background:#f0233a}
+.btn:disabled{opacity:.4;pointer-events:none}.btn.sm{padding:5px 11px;font-size:12px}.btn.wide{width:100%;padding:12px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;color:var(--muted);font-weight:700}.chip.on{background:var(--acc2);border-color:var(--acc2);color:#111}
+.err{background:#2a0e12;border:1px solid #6b1d24;color:#ffb3bb;border-radius:8px;padding:9px 12px;margin-bottom:12px}
+.code{font-size:34px;letter-spacing:.28em;font-weight:900;font-style:italic;text-align:center;padding:12px;background:#0c0e14;border:1px dashed #3a4258;border-radius:10px;color:var(--acc2);user-select:all}
+.seat{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line)}.seat:last-child{border:0}
+.seat .n{width:22px;color:var(--faint);font-weight:800;text-align:right}.seat b{display:block}.seat .mv{display:flex;gap:4px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#6c0f1c);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}.av.cpu{background:#2a2f40;color:var(--muted)}
+.tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:1px 6px;background:#262b3a;color:var(--muted);margin-left:6px;vertical-align:middle}.tag.host{background:var(--acc);color:#fff}.tag.you{background:var(--acc2);color:#111}
+/* draft room */
+.dh{display:flex;justify-content:space-between;align-items:center;gap:18px;background:radial-gradient(120% 160% at 0% 0%,#26416f 0%,#141b2b 55%,#0e1118 100%);border:1px solid #2c4170;border-radius:14px;padding:16px 22px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.dh.mine{background:radial-gradient(120% 160% at 0% 0%,#7a1020 0%,#2a0f16 55%,#12090c 100%);border-color:#a3202f;animation:glow 1.6s infinite}@keyframes glow{50%{box-shadow:0 0 0 3px rgba(255,59,78,.35),0 8px 30px rgba(0,0,0,.35)}}
+.dh.done{background:linear-gradient(110deg,#123524,#101a16);border-color:#1f6b45}.dh1{flex:1;min-width:0}
+.dpill{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#111;background:var(--acc2);border-radius:999px;padding:3px 10px}.dpill.ok{background:var(--ok)}.dpill.pz{background:#fff}
+.dteam{display:flex;align-items:center;gap:14px;margin:10px 0 12px}.dteam b{display:block;font-size:22px;line-height:1.15}.dteam small{color:var(--muted)}
+.dav{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#7a1020);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;box-shadow:0 0 0 3px rgba(255,255,255,.08);flex:none}
+.dprog{height:6px;background:rgba(255,255,255,.09);border-radius:9px;overflow:hidden}.dprog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
+.dring{--p:360deg;width:92px;height:92px;border-radius:50%;flex:none;background:conic-gradient(var(--acc2) var(--p),rgba(255,255,255,.09) 0);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-weight:900;font-style:italic}
+.dring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#0f141f}.dring>*{position:relative}.dring .dclk{font-size:30px;line-height:1}.dring small{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;font-style:normal}.dring.low{background:conic-gradient(var(--live) var(--p),rgba(255,255,255,.09) 0)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.dtkr{margin:12px 0}.dtks{display:flex;gap:8px;overflow-x:auto;padding:6px 0 4px}
+.tk{flex:none;min-width:158px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--pc,#888);border-radius:8px;padding:7px 10px}.tk small{display:block;color:var(--faint);font-size:10.5px}.tk b{display:block;font-size:13px}.tk span{font-size:11.5px;color:var(--muted)}
+.pG{--pc:#4d94ff}.pF{--pc:#3bd17a}.pC{--pc:#ffb020}
+.ptag{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:4px;padding:1px 6px;color:#0b0d12;margin-right:4px;background:var(--pc,#888)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;align-items:start}
+table.bd{border-collapse:separate;border-spacing:3px;width:100%;font-size:12px;min-width:640px}.bd th{padding:8px 6px;font-size:11px;color:var(--muted);white-space:nowrap;text-align:center;font-weight:600}
+.bd th .hd{display:block;color:var(--text);font-weight:800;font-size:12px;overflow:hidden;text-overflow:ellipsis;max-width:130px;margin:0 auto}.bd th small{display:block;font-weight:500;color:var(--faint);font-size:10.5px}.bd th.mine .hd{color:var(--acc2)}
+.bd th.rd{width:34px}.bd th.rd b{display:block;font-size:14px;color:var(--text)}
+.bd td{position:relative;padding:8px 7px 6px;border:1px solid rgba(255,255,255,.05);border-radius:7px;vertical-align:top;min-width:98px;height:54px;background:rgba(255,255,255,.025)}
+.bd td.pG,.bd td.pF,.bd td.pC{background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 28%,#10141c),#10141c 85%);border-color:color-mix(in srgb,var(--pc) 45%,transparent)}
+.bd td .pn{position:absolute;top:3px;right:6px;font-size:9.5px;color:rgba(255,255,255,.35);font-weight:700}.bd td b{display:block;font-size:12.5px;padding-right:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bd td small{color:var(--muted);font-size:10.5px}
+.bd td.mine{box-shadow:inset 0 0 0 2px var(--acc2)}.bd td.cur{outline:2px solid var(--acc);outline-offset:-2px;animation:blink 1.4s infinite;background:rgba(215,25,45,.14)}@keyframes blink{50%{opacity:.55}}.bd td em{color:var(--acc2);font-style:normal;font-size:10px;font-weight:800;letter-spacing:.06em}
+.tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.fbar{display:flex;gap:8px;padding:10px 12px;align-items:center;flex-wrap:wrap}.fbar .in{flex:1;min-width:130px}
+.flist{max-height:640px;overflow-y:auto}
+.pr{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:1px solid var(--line);border-left:3px solid var(--pc,transparent)}.pr:hover{background:rgba(255,255,255,.03)}
+.pr .rk{width:22px;text-align:right;color:var(--faint);font-size:11px;font-weight:700}.pr .pl{flex:1;min-width:0;display:flex;align-items:center;gap:9px}.pr .pl b{display:block;font-size:13.5px;line-height:1.2}.pr .pl small{color:var(--muted)}
+.face{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:#fff;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)}
+.fp{text-align:right;min-width:44px}.fp b{display:block;font-size:14px}.fp small{display:block;font-size:10px;color:var(--faint)}
+.star{background:none;border:0;cursor:pointer;font-size:17px;color:var(--faint);padding:2px 4px}.star.on{color:var(--acc2)}
+.dr{border:1px solid var(--line);background:#1d212c;border-radius:6px;padding:5px 11px;font-weight:800;font-size:12px;cursor:pointer;min-width:62px}.dr:disabled{opacity:.35;cursor:default}.dr.go{background:var(--acc);border-color:var(--acc);color:#fff}.dr.cf{background:var(--ok);border-color:var(--ok);color:#06180e}
+.needs{display:flex;gap:7px;padding:10px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.nd{font-size:11.5px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}.nd.ok{color:var(--ok);border-color:#1f6b45}
+.chat{max-height:330px;overflow-y:auto;padding:10px 14px;font-size:13px}.chat div{margin-bottom:5px}.chat b{color:var(--acc2)}.chat .sys{color:var(--muted);font-style:italic}
+.q{display:flex;align-items:center;gap:8px}.qn{width:20px;color:var(--faint);font-weight:800;text-align:right}
+.grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.gc .gh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}.gc .gh b{font-size:15px}.grade{font-size:30px;font-weight:900;font-style:italic;color:var(--acc2);line-height:1}
+.gc .rr{display:flex;gap:8px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--line);font-size:12.5px}.gc .rr:last-child{border:0}.gc .rr .sl{width:34px;color:var(--faint);font-weight:700;font-size:11px}.gc .rr .pp{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gc .rr.bn{opacity:.6}
+.lead{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line)}.lead:last-child{border:0}.lead .v{margin-left:auto;font-weight:800}
+.note{font-size:12.5px;color:var(--muted);line-height:1.55}.note b{color:var(--text)}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#111;font-weight:700;padding:10px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:50}#toast.on{opacity:1}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}.steps li{counter-increment:s;display:flex;gap:12px;margin:0 0 12px;color:var(--muted)}.steps li:before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:12px}.steps li b{color:var(--text)}
+@media(max-width:1000px){.layout,.grid2{grid-template-columns:1fr}.dh{flex-direction:column;align-items:stretch}.dring{align-self:center}}
+@media(max-width:560px){.wrap{padding:0 12px 50px}.row2,.row3{grid-template-columns:1fr}h2{font-size:24px}}
+</style></head><body>
+<div class="wrap"><div class="top"><div class="logo">Hoop Land <i>Draft</i><small>FANTASY DRAFT ROOM</small></div><div class="sp"></div><div id="status"></div></div><div id="app"></div></div><div id="toast"></div>
+<script>
+const POOLDATA = `Nikola Jokic|DEN|C|29.6|12.7|10.2|1.8|0.7|1.2|3.2
+Shai Gilgeous-Alexander|OKC|PG,SG|32.7|5.0|6.4|1.7|1.0|1.6|2.4
+Giannis Antetokounmpo|MIL|PF,C|30.4|11.9|6.5|0.9|1.2|0.2|3.1
+Luka Doncic|LAL|PG,SF|28.2|8.2|7.7|1.8|0.5|3.4|3.8
+Jayson Tatum|BOS|SF,PF|26.8|8.7|6.0|1.1|0.5|3.1|2.5
+Anthony Edwards|MIN|SG|27.6|5.7|4.5|1.2|0.6|3.2|3.0
+Victor Wembanyama|SA|C|24.3|11.0|3.7|1.1|3.8|2.0|3.0
+Stephen Curry|GS|PG|24.5|4.4|6.0|1.1|0.4|4.4|2.9
+Kevin Durant|HOU|PF,SF|26.6|6.0|4.2|0.8|1.2|2.2|3.0
+Donovan Mitchell|CLE|SG|24.0|4.5|4.5|1.2|0.4|3.3|2.8
+Jalen Brunson|NY|PG|26.0|3.1|7.3|0.9|0.1|2.4|2.7
+Tyrese Haliburton|IND|PG|18.6|3.5|9.2|1.2|0.7|2.5|2.4
+Anthony Davis|DAL|PF,C|25.7|11.9|3.5|1.2|2.1|0.6|2.3
+LeBron James|LAL|SF,PF|24.4|7.8|8.2|1.0|0.6|2.0|3.4
+Joel Embiid|PHI|C|23.8|8.2|4.5|0.7|0.9|1.0|3.1
+Devin Booker|PHX|SG,PG|25.6|4.1|6.1|0.8|0.2|2.6|3.0
+Trae Young|ATL|PG|24.2|3.1|11.6|1.3|0.2|2.7|4.4
+Jaylen Brown|BOS|SG,SF|22.2|5.8|4.5|1.0|0.4|2.5|2.8
+Kawhi Leonard|LAC|SF,PF|21.5|6.0|3.0|1.6|0.5|2.0|1.8
+Paul George|PHI|SF,PF|16.2|5.3|4.3|1.5|0.5|2.3|2.5
+Karl-Anthony Towns|NY|C,PF|24.4|12.8|3.1|0.9|0.7|2.0|2.7
+Domantas Sabonis|SAC|C,PF|19.1|13.9|6.0|0.8|0.4|0.9|3.1
+Bam Adebayo|MIA|C,PF|18.1|10.1|3.4|1.2|0.8|0.5|2.1
+Cade Cunningham|DET|PG|26.1|6.1|9.1|1.0|0.8|2.6|4.3
+Jalen Williams|OKC|SF,SG|21.6|5.3|5.1|1.6|0.8|1.8|1.8
+Chet Holmgren|OKC|C,PF|15.2|8.0|2.4|0.8|1.9|1.5|1.3
+Tyrese Maxey|PHI|PG,SG|26.3|3.3|6.1|1.7|0.5|3.0|2.2
+Kyrie Irving|DAL|PG|24.7|4.8|4.8|1.3|0.4|3.2|2.0
+Zion Williamson|NO|PF|24.6|7.2|5.3|1.0|0.6|0.1|3.3
+Ja Morant|MEM|PG|21.8|4.1|7.3|1.0|0.3|1.8|3.1
+Jaren Jackson Jr.|MEM|PF,C|22.2|5.8|1.8|1.0|1.2|2.1|2.1
+Franz Wagner|ORL|SF,PF|24.2|5.9|4.5|1.1|0.5|1.8|2.9
+Paolo Banchero|ORL|PF,SF|25.9|7.5|4.8|0.9|0.6|1.7|3.2
+Scottie Barnes|TOR|SF,PF|19.3|7.8|5.5|1.4|1.3|1.3|2.7
+Evan Mobley|CLE|PF,C|18.5|9.3|3.2|0.9|1.3|1.0|2.0
+De'Aaron Fox|SA|PG|19.2|3.6|6.1|1.5|0.4|2.2|2.6
+Darius Garland|CLE|PG|18.0|2.7|6.7|1.1|0.2|2.6|2.6
+Lauri Markkanen|UTA|PF,SF|19.0|6.1|1.5|0.5|0.4|2.6|1.5
+James Harden|LAC|SG,PG|22.8|5.8|8.7|1.5|0.8|3.1|3.4
+Damian Lillard|POR|PG|24.9|4.7|7.1|1.0|0.2|3.5|2.7
+Julius Randle|MIN|PF|18.7|7.1|5.0|0.9|0.4|1.9|2.8
+Pascal Siakam|IND|PF|20.2|6.9|3.9|0.9|0.3|1.4|2.2
+Jimmy Butler|GS|SF,PF|17.8|5.5|5.3|1.3|0.3|0.9|1.8
+Alperen Sengun|HOU|C|19.1|10.3|4.9|1.2|0.9|0.6|3.3
+Jalen Johnson|ATL|PF,SF|18.9|10.0|5.0|1.2|0.8|1.3|2.0
+Desmond Bane|ORL|SG,SF|19.2|4.4|5.2|1.0|0.4|3.0|2.4
+Dejounte Murray|NO|PG|17.5|5.5|5.5|1.6|0.3|1.7|2.1
+Mikal Bridges|NY|SF,SG|17.6|3.5|3.7|1.0|0.5|2.2|1.6
+OG Anunoby|NY|SF,PF|16.8|4.7|2.2|1.4|0.7|2.1|1.4
+Derrick White|BOS|PG,SG|16.4|4.4|4.6|1.1|1.1|3.1|1.7
+Jrue Holiday|POR|PG,SG|11.1|4.7|4.8|1.1|0.6|1.8|1.5
+Jamal Murray|DEN|PG|21.4|4.0|6.0|1.1|0.3|2.5|2.2
+Michael Porter Jr.|DEN|SF,PF|18.2|7.0|1.5|0.6|0.7|2.5|1.1
+Aaron Gordon|DEN|PF|14.2|5.9|3.3|0.7|0.5|1.1|1.4
+Tyler Herro|MIA|SG,SF|23.9|5.3|5.5|0.8|0.2|3.1|2.6
+Josh Giddey|CHI|PG,SG|14.6|7.2|7.2|0.8|0.4|1.2|2.4
+Coby White|CHI|PG,SG|19.1|4.5|5.1|1.0|0.5|3.4|2.0
+Nikola Vucevic|BOS|C|13.5|7.8|2.9|0.7|0.6|1.4|1.4
+Myles Turner|MIL|C|15.6|6.9|1.5|0.8|2.0|2.4|1.5
+Rudy Gobert|MIN|C|11.7|10.9|1.3|0.7|1.4|0.0|1.5
+Deandre Ayton|LAL|C|14.4|10.0|1.6|0.9|1.0|0.1|1.9
+Walker Kessler|UTA|C|11.0|9.0|1.4|0.6|2.4|0.0|1.3
+Jarrett Allen|CLE|C|13.5|9.6|2.7|0.7|0.9|0.0|1.4
+Clint Capela|ATL|C|9.8|8.5|1.1|0.6|1.2|0.0|1.4
+Brook Lopez|LAC|C|12.5|4.9|1.5|0.5|1.5|2.3|1.3
+Draymond Green|GS|PF,C|9.2|7.2|5.5|1.0|1.0|1.0|2.5
+Jonas Valanciunas|SAC|C|11.0|7.0|1.8|0.5|0.6|0.9|1.4
+Isaiah Hartenstein|OKC|C|11.1|8.9|3.4|0.9|1.0|0.1|1.5
+Daniel Gafford|DAL|C|11.0|7.5|1.2|1.0|1.6|0.0|1.0
+Ivica Zubac|LAC|C|16.8|12.6|2.7|0.6|1.1|0.0|1.9
+Jusuf Nurkic|CHA|C|10.0|8.5|2.2|1.0|0.8|0.5|1.8
+Kristaps Porzingis|ATL|C,PF|15.0|5.5|1.5|0.6|1.5|1.8|1.5
+Jakob Poeltl|TOR|C|9.0|8.0|2.5|0.8|1.5|0.0|1.5
+CJ McCollum|NO|SG,PG|21.0|3.5|4.5|1.0|0.4|2.9|2.0
+Anfernee Simons|BOS|SG,PG|17.5|2.8|4.0|0.7|0.2|2.9|2.0
+Zach LaVine|SAC|SG,SF|19.0|4.5|3.5|0.8|0.3|2.4|2.5
+DeMar DeRozan|SAC|SF,PF|21.0|4.0|4.0|0.9|0.3|1.0|2.0
+Bradley Beal|LAC|SG|17.0|3.5|3.5|0.9|0.3|1.9|2.0
+Klay Thompson|DAL|SG,SF|14.0|3.5|2.0|0.7|0.5|3.0|1.4
+Jordan Poole|NO|SG,PG|18.5|3.0|4.3|0.9|0.2|3.0|2.6
+Austin Reaves|LAL|SG,SF|20.0|4.5|5.5|0.9|0.3|2.4|2.5
+Dyson Daniels|ATL|SG,SF|14.1|5.9|4.0|3.0|0.7|1.5|1.6
+Jaden McDaniels|MIN|SF,PF|12.5|3.5|1.7|1.0|0.7|1.5|1.0
+Naz Reid|MIN|C,PF|14.0|5.6|1.8|0.7|0.9|2.0|1.0
+Mike Conley|MIN|PG|10.0|3.0|5.5|1.2|0.2|2.0|1.4
+Luguentz Dort|OKC|SG,SF|10.0|3.5|1.5|1.1|0.3|2.4|1.0
+Alex Caruso|OKC|SG,PG|8.0|3.5|2.5|1.7|0.8|1.6|1.0
+Bennedict Mathurin|IND|SG,SF|16.0|4.0|1.5|0.6|0.2|2.0|1.4
+Andrew Nembhard|IND|PG|11.0|2.5|5.5|1.2|0.2|1.5|1.8
+Jalen Suggs|ORL|PG,SG|13.0|3.0|4.0|1.6|0.6|2.0|1.5
+Wendell Carter Jr.|ORL|C|11.0|7.5|2.0|0.7|0.6|1.2|1.3
+Kentavious Caldwell-Pope|ORL|SG|9.0|2.5|2.0|1.3|0.5|2.0|1.0
+Cam Thomas|BKN|SG|24.0|3.0|3.0|0.6|0.2|2.5|2.3
+Nic Claxton|BKN|C|10.0|8.0|2.0|0.7|1.5|0.0|1.5
+Cooper Flagg|DAL|SF,PF|18.0|6.5|4.0|1.2|1.0|1.5|2.5
+Dylan Harper|SA|PG,SG|13.0|3.5|3.5|1.0|0.4|1.2|2.0
+Ace Bailey|UTA|SF|13.0|4.0|1.5|0.8|0.6|1.5|1.5
+VJ Edgecombe|PHI|SG|12.0|4.0|3.0|1.3|0.5|1.8|2.0
+Kon Knueppel|CHA|SG,SF|13.0|3.5|2.5|1.0|0.3|2.4|1.3
+LaMelo Ball|CHA|PG|25.2|4.9|7.4|1.8|0.3|3.6|3.9
+Brandon Miller|CHA|SF,SG|20.1|4.9|3.5|1.0|0.6|3.2|2.0
+Miles Bridges|CHA|SF,PF|17.0|6.5|2.8|0.9|0.5|2.0|1.8
+Jabari Smith Jr.|HOU|PF,C|15.0|7.0|1.8|0.8|0.8|2.0|1.4
+Amen Thompson|HOU|SG,PG|14.0|8.0|3.5|1.5|1.0|0.3|2.4
+Fred VanVleet|HOU|PG|17.0|4.0|5.5|1.5|0.5|3.0|1.7
+Jalen Green|PHX|SG|20.0|4.0|3.0|0.8|0.3|3.0|2.8
+Dillon Brooks|PHX|SF|14.0|3.0|2.0|1.0|0.3|2.2|1.5
+Grayson Allen|PHX|SG|13.5|3.5|3.5|1.0|0.3|3.0|1.2
+Keyonte George|UTA|PG,SG|23.0|4.0|7.0|0.9|0.3|3.0|3.0
+Scoot Henderson|POR|PG|14.0|3.5|5.5|1.0|0.4|1.5|2.5
+Deni Avdija|POR|SF,PF|20.0|7.0|4.5|1.0|0.4|2.0|2.5
+Shaedon Sharpe|POR|SG,SF|20.0|4.5|3.0|0.9|0.5|2.5|2.3
+Donte DiVincenzo|MIN|SG|11.0|3.5|2.5|1.3|0.3|3.0|1.2
+Jerami Grant|POR|PF,SF|15.0|3.5|2.0|0.8|0.7|2.0|1.5
+Trey Murphy III|NO|SF,SG|21.0|5.0|2.5|1.2|0.5|3.2|1.5
+Herb Jones|NO|SF|10.0|4.0|2.5|1.5|0.8|1.0|1.2
+Jonathan Kuminga|GS|SF,PF|15.0|5.0|2.5|0.8|0.6|1.4|1.8
+Brandin Podziemski|GS|SG,PG|10.0|5.5|4.0|0.9|0.4|1.7|1.5
+Buddy Hield|GS|SG|10.0|3.0|2.0|0.7|0.3|2.4|1.0
+Jalen Duren|DET|C|17.0|11.0|2.5|1.0|1.0|0.0|2.0
+Ausar Thompson|DET|SF,SG|10.0|6.5|3.0|1.5|1.1|0.5|1.6
+Tobias Harris|DET|PF|13.0|5.5|2.3|0.8|0.5|1.5|1.2
+Josh Hart|NY|SG,SF|13.0|9.0|5.5|1.5|0.4|1.5|2.2
+Immanuel Quickley|TOR|PG|17.0|3.5|6.5|1.0|0.2|2.5|2.5
+RJ Barrett|TOR|SG,SF|20.0|6.0|4.5|0.8|0.3|1.8|2.3
+Brandon Ingram|TOR|SF|20.0|5.0|5.0|0.8|0.4|2.0|2.5
+Gradey Dick|TOR|SG|14.0|3.0|2.5|0.8|0.3|2.4|1.4
+Zach Edey|MEM|C|9.0|7.5|1.0|0.5|1.0|0.0|1.2
+Santi Aldama|MEM|PF,C|12.0|6.5|2.5|0.8|0.7|1.8|1.2
+Ayo Dosunmu|CHI|SG|12.5|3.0|3.0|0.9|0.3|2.0|1.4
+Alex Sarr|WAS|C,PF|13.0|6.5|2.0|0.9|1.4|1.5|2.0
+Kyle Kuzma|WAS|PF|13.0|4.5|3.0|0.6|0.3|1.5|2.0
+Bilal Coulibaly|WAS|SF|12.0|4.5|3.0|1.4|0.8|1.2|1.8
+Onyeka Okongwu|ATL|C|13.0|8.5|1.8|0.9|1.2|0.7|1.5
+Kel'el Ware|MIA|C|11.0|9.5|1.5|0.7|1.3|0.7|1.5
+Norman Powell|MIA|SG,SF|20.0|3.5|2.0|1.2|0.3|3.0|1.7
+Andrew Wiggins|MIA|SF|16.0|4.5|2.0|0.9|0.4|2.1|1.5
+Bobby Portis|MIL|PF,C|13.0|7.5|1.5|0.8|0.3|1.5|1.0
+Kevin Porter Jr.|MIL|PG,SG|16.0|3.5|6.5|1.0|0.4|2.0|3.0
+Dereck Lively II|DAL|C|9.0|8.0|1.5|0.7|1.5|0.0|1.2
+P.J. Washington|DAL|PF,C|14.0|7.5|2.5|1.0|1.0|2.0|1.5
+Keegan Murray|SAC|PF,SF|14.0|5.5|1.5|0.9|0.7|2.5|1.0
+Malik Monk|SAC|SG,PG|14.0|3.0|5.0|0.7|0.3|2.0|2.0
+Russell Westbrook|SAC|PG|13.0|5.0|6.0|1.3|0.3|1.0|3.0
+Rui Hachimura|LAL|PF|12.0|4.0|1.0|0.5|0.3|1.8|0.9
+Nikola Jovic|MIA|SF,PF|12.0|5.5|3.5|0.7|0.4|1.7|1.5
+Jaime Jaquez Jr.|MIA|SF,SG|12.0|4.5|3.0|0.9|0.4|1.0|1.5
+Duncan Robinson|MIA|SG,SF|11.0|2.5|2.5|0.7|0.3|3.0|1.0
+Terry Rozier|MIA|PG|13.0|3.5|4.5|1.0|0.3|2.4|1.5
+Ty Jerome|MEM|SG,PG|12.0|2.5|3.0|0.8|0.2|2.0|1.2
+Tre Jones|CHI|PG|10.0|2.5|5.0|1.0|0.2|1.0|1.3
+Jaylen Wells|MEM|SF,SG|10.0|3.5|1.5|0.8|0.3|1.8|0.9
+Collin Sexton|CHA|SG,PG|14.0|2.5|3.5|0.7|0.2|1.8|1.8
+Cason Wallace|OKC|SG,PG|8.5|3.0|2.5|1.5|0.5|1.5|1.0
+Peyton Watson|DEN|SF,PF|9.0|4.0|1.5|0.9|1.2|1.2|1.0
+Christian Braun|DEN|SG,SF|13.0|4.5|2.5|1.0|0.4|1.7|1.2
+Tari Eason|HOU|PF,SF|11.0|6.5|1.5|1.3|0.8|1.2|1.3
+Reed Sheppard|HOU|PG,SG|10.0|3.0|3.0|1.2|0.4|2.0|1.2
+Stephon Castle|SA|PG,SG|14.0|4.5|5.0|1.2|0.5|1.2|2.5
+Devin Vassell|SA|SG,SF|16.0|3.5|3.0|1.0|0.4|2.5|1.5
+Keldon Johnson|SA|SF,PF|12.0|5.0|2.0|0.7|0.3|1.5|1.5
+Harrison Barnes|SA|SF,PF|10.0|3.5|2.0|0.7|0.2|1.5|0.9
+Cameron Johnson|DEN|SF,PF|13.0|4.0|2.5|0.8|0.4|2.3|1.2
+Jalen Smith|CHI|C,PF|9.0|6.5|1.0|0.6|1.0|1.0|0.9
+Matas Buzelis|CHI|SF,PF|11.0|4.5|1.5|0.8|1.0|1.2|1.2
+Nikola Topic|OKC|PG|6.0|2.0|3.0|0.7|0.2|0.8|1.0
+Isaiah Joe|OKC|SG|11.0|2.5|1.5|0.6|0.2|3.0|0.6
+Jaden Ivey|CHI|SG,PG|12.0|3.0|3.0|0.7|0.3|1.8|1.8
+Bruce Brown|TOR|SG,SF|9.0|3.5|2.5|1.0|0.3|1.2|1.2
+Nickeil Alexander-Walker|ATL|SG,PG|11.0|2.5|3.5|1.0|0.4|2.5|1.3
+Zaccharie Risacher|ATL|SF,PF|12.0|4.5|1.5|0.8|0.5|1.8|1.1
+Kyshawn George|WAS|SF,SG|10.0|3.5|2.0|0.8|0.3|1.8|1.4
+Jared McCain|PHI|SG,PG|13.0|2.5|2.5|0.7|0.2|2.5|1.3
+Kelly Oubre Jr.|PHI|SF,SG|14.0|5.0|1.5|1.4|0.5|1.8|1.2
+Quentin Grimes|PHI|SG,SF|13.0|3.0|2.5|1.0|0.4|2.4|1.2
+Guerschon Yabusele|PHI|PF,C|9.0|4.5|1.5|0.7|0.3|1.4|0.9
+Caleb Martin|PHI|SF,PF|8.0|3.5|1.5|0.8|0.3|1.2|0.8
+Mo Bamba|NO|C|7.0|5.5|1.0|0.4|1.2|0.7|0.9
+Yves Missi|NO|C|9.0|6.5|1.0|0.6|1.0|0.0|1.1
+Jose Alvarado|NO|PG|8.0|2.5|3.5|1.3|0.2|1.6|1.0
+Dalton Knecht|LAL|SF,SG|10.0|3.0|1.2|0.5|0.2|2.3|0.8
+Jarred Vanderbilt|LAL|PF,SF|6.0|5.0|1.5|1.1|0.4|0.3|0.8
+Gabe Vincent|LAL|PG,SG|6.0|1.5|2.0|0.6|0.1|1.4|0.8
+Taurean Prince|MIL|SF,PF|7.0|2.5|1.5|0.6|0.3|1.4|0.7
+Gary Harris|MIL|SG|6.0|2.0|1.5|0.8|0.2|1.3|0.7
+Brandon Clarke|MEM|PF,C|9.0|5.5|1.5|0.8|0.8|0.4|1.0
+Scotty Pippen Jr.|MEM|PG,SG|10.0|2.5|5.0|1.0|0.3|1.5|1.5
+Cody Williams|UTA|SF|7.0|2.5|1.0|0.5|0.3|0.9|0.8
+Isaiah Collier|UTA|PG|8.0|2.5|5.0|0.9|0.2|0.8|1.6
+Collin Murray-Boyles|TOR|PF,C|9.0|5.5|1.5|1.0|0.9|0.3|1.0
+Egor Demin|BKN|PG,SG|9.0|3.0|4.0|0.8|0.3|1.5|1.8
+Noah Clowney|BKN|PF,C|10.0|5.5|1.5|0.7|0.8|1.8|1.0
+Day'Ron Sharpe|BKN|C|8.0|7.5|1.5|0.8|0.8|0.0|1.2
+Tidjane Salaun|CHA|SF,PF|6.0|3.0|0.8|0.4|0.3|1.0|0.7
+Ryan Dunn|PHX|SF,PF|6.0|3.5|1.0|1.0|0.7|0.6|0.7
+Royce O'Neale|PHX|SF,PF|8.0|4.0|2.5|1.0|0.5|1.8|0.9
+Tyus Jones|PHX|PG|9.0|2.5|5.5|1.2|0.1|1.5|1.1
+Khris Middleton|WAS|SF|13.0|3.5|3.5|0.8|0.2|1.6|1.6
+Jordan Clarkson|NY|SG,PG|11.0|2.5|2.5|0.6|0.1|1.8|1.3
+Miles McBride|NY|PG,SG|9.0|2.0|3.0|1.0|0.1|2.0|0.9
+Landry Shamet|NY|SG|6.0|1.5|1.5|0.4|0.1|1.4|0.6`;
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const r1 = x => Math.round(x * 10) / 10;
+const tok = () => Math.random().toString(36).slice(2, 12);
+const mkCode = () => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
+const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2600); };
+
+// ============ roster rules (ESPN NBA default) ============
+const STARTSL = ['PG', 'SG', 'SF', 'PF', 'C', 'G', 'F', 'U1', 'U2', 'U3'];
+function posSet(pos){ const o = new Set(); String(pos || '').toUpperCase().split(/[^A-Z]+/).forEach(t => { if (['PG', 'SG', 'SF', 'PF', 'C'].includes(t)) o.add(t); else if (t === 'G') { o.add('PG'); o.add('SG'); } else if (t === 'F') { o.add('SF'); o.add('PF'); } else if (t === 'GF') { ['PG', 'SG', 'SF', 'PF'].forEach(x => o.add(x)); } else if (t === 'FC') { o.add('SF'); o.add('PF'); o.add('C'); } }); if (!o.size) o.add('SF'); return o; }
+const posHas = (pos, k) => { const o = posSet(pos); return k === 'G' ? o.has('PG') || o.has('SG') : k === 'F' ? o.has('SF') || o.has('PF') : o.has(k); };
+const elig = (pos, sl) => sl[0] === 'U' || posHas(pos, sl);
+const posCls = pos => { const o = posSet(pos); return o.has('C') && !o.has('PG') && !o.has('SG') && !o.has('SF') ? 'pC' : o.has('PG') || o.has('SG') ? 'pG' : 'pF'; };
+const posTag = pos => `<i class="ptag ${posCls(pos)}">${esc(pos.replace(/,/g, '/'))}</i>`;
+const initials = n => String(n || '?').split(/\s+/).map(w => w[0]).join('').replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase();
+
+// ============ player pool ============
+// internal player: {pid,name,tm,c,pos,gp,ppg,rpg,apg,spg,bpg,tpm,to,pr(projection),fp(avg),rk}
+const TEAMC = { ATL: '#e03a3e', BOS: '#007a33', BKN: '#555a66', CHA: '#00788c', CHI: '#ce1141', CLE: '#860038', DAL: '#0064b1', DEN: '#0e2240', DET: '#c8102e', GS: '#1d428a', HOU: '#ce1141', IND: '#002d62', LAC: '#c8102e', LAL: '#552583', MEM: '#5d76a9', MIA: '#98002e', MIL: '#00471b', MIN: '#236192', NO: '#0c2340', NY: '#f58426', OKC: '#007ac1', ORL: '#0077c0', PHI: '#006bb6', PHX: '#e56020', POR: '#e03a3e', SAC: '#5a2d81', SA: '#555a66', TOR: '#ce1141', UTA: '#4e2a84', WAS: '#002b5c' };
+const fpAvg = p => p.ppg + p.rpg + 2 * p.apg + 4 * p.spg + 4 * p.bpg - 2 * p.to + p.tpm;
+let POOL = { id: 'builtin', label: 'NBA player pool (approximate)', players: [], by: {} };
+function finishPool(id, label, list){   // list: players with fields incl. optional ovr
+  const xs = list.filter(p => p.ovr != null && p.gp >= 20).map(p => [p.ovr, fpAvg(p)]); let a = 0.9, b = -34.2;
+  if (xs.length >= 12) { const n = xs.length, mx = xs.reduce((q, x) => q + x[0], 0) / n, my = xs.reduce((q, x) => q + x[1], 0) / n; let sxy = 0, sxx = 0; xs.forEach(x => { sxy += (x[0] - mx) * (x[1] - my); sxx += (x[0] - mx) ** 2; }); if (sxx > 0) { a = sxy / sxx; b = my - a * mx; } }
+  list.forEach(p => { p.fp = r1(fpAvg(p)); if (p.pr == null) { if (p.ovr == null) p.pr = fpAvg(p); else { const pr = Math.max(0, a * p.ovr + b); p.pr = !(p.gp > 0) ? pr * 0.92 : Math.min(1, p.gp / 25) * fpAvg(p) + (1 - Math.min(1, p.gp / 25)) * pr; } } p.pr = r1(p.pr * 10) / 10; });
+  list.sort((x, y) => y.pr - x.pr); list = list.slice(0, 450); list.forEach((p, i) => p.rk = i + 1);
+  POOL = { id, label, players: list, by: {} }; list.forEach(p => POOL.by[p.pid] = p); POOL.depth = null;
+}
+function builtinPool(){ const l = POOLDATA.trim().split('\n').map((ln, i) => { const f = ln.split('|'); return { pid: i + 1, name: f[0], tm: f[1], c: TEAMC[f[1]] || '#555', pos: f[2], gp: 70, ppg: +f[3], rpg: +f[4], apg: +f[5], spg: +f[6], bpg: +f[7], tpm: +f[8], to: +f[9], ovr: null }; }); finishPool('builtin', 'NBA player pool (approximate)', l); }
+function hlPool(d, label){   // Hoop Land players file: rows [pid,name,tid,pos,ht,age,gp,ppg,rpg,apg,spg,bpg,fg,tp,ft,tpm,to,ovr]
+  const T = {}; (d.teams || []).forEach(t => T[t.id] = t); const l = (d.players || []).map(r => { const t = T[r[2]] || { ab: '?', c1: '#555' }; return { pid: r[0], name: r[1], tm: t.ab, c: t.c1 || '#555', pos: r[3], gp: r[6], ppg: r[7], rpg: r[8], apg: r[9], spg: r[10], bpg: r[11], tpm: r[15], to: r[16], ovr: r[17] }; });
+  finishPool('hl:' + label, label, l);
+}
+const inflate = rows => { const l = rows.map(r => ({ pid: r[0], name: r[1], tm: r[2], c: r[3], pos: r[4], gp: r[5], ppg: r[6], rpg: r[7], apg: r[8], spg: r[9], bpg: r[10], tpm: r[11], to: r[12], pr: r[13], ovr: null })); POOL = { id: 'net', label: 'Host pool', players: [], by: {} }; l.forEach(p => { p.fp = r1(fpAvg(p)); }); l.sort((x, y) => y.pr - x.pr); l.forEach((p, i) => { p.rk = i + 1; POOL.by[p.pid] = p; }); POOL.players = l; POOL.depth = null; };
+const deflate = () => POOL.players.map(p => [p.pid, p.name, p.tm, p.c, p.pos, p.gp, p.ppg, p.rpg, p.apg, p.spg, p.bpg, p.tpm, p.to, p.pr]);
+const P = pid => POOL.by[pid];
+
+// ============ draft logic (runs on the host; the rest of the page only reads it) ============
+function flMatch(players){ const ps = players.slice().sort((a, b) => b.pr - a.pr), slotP = {};
+  const tryP = (p, seen) => { for (const sl of STARTSL) { if (seen.has(sl) || !elig(p.pos, sl)) continue; seen.add(sl); const q = slotP[sl]; if (!q || tryP(q, seen)) { slotP[sl] = p; return true; } } return false; };
+  ps.forEach(p => tryP(p, new Set())); let val = 0, n = 0; for (const sl in slotP) { val += slotP[sl].pr; n++; } return { slotP, val, n }; }
+function depth(){ if (POOL.depth) return POOL.depth; const cnt = { PG: 0, SG: 0, SF: 0, PF: 0, C: 0 }; POOL.players.slice(0, 80).forEach(p => posSet(p.pos).forEach(k => cnt[k]++)); const avg = Object.values(cnt).reduce((x, y) => x + y, 0) / 5; const m = {}; for (const k in cnt) m[k] = Math.max(-1, Math.min(3, (avg / Math.max(4, cnt[k]) - 1) * 3)); return POOL.depth = m; }
+const nextId = D => 'm' + (Math.max(0, ...D.members.map(m => +m.id.slice(1))) + 1);
+const takenSet = D => new Set(D.picks.map(k => k.pid));
+const rosterOf = (D, mid) => D.picks.filter(k => k.mid === mid).map(k => P(k.pid)).filter(Boolean);
+const mem = (D, id) => D.members.find(m => m.id === id);
+const total = D => D.size * D.rounds;
+function onClock(D){ if (D.status !== 'draft') return null; const n = D.picks.length; if (n >= total(D)) return null; const rd = Math.floor(n / D.size), i = n % D.size; return D.order[D.type === 'snake' && rd % 2 === 1 ? D.size - 1 - i : i]; }
+// how much a pick helps: improvement of this team's best lineup, a little for depth, a premium for thin positions; CPU managers get a temperament
+function bestPick(D, mid, noisy){
+  const m = mem(D, mid), t = takenSet(D), pool = POOL.players.filter(p => !t.has(p.pid)); if (!pool.length) return null;
+  const R = rosterOf(D, mid), base = flMatch(R).val, dep = depth(), seen = new Set(), cands = [];
+  const add = p => { if (!seen.has(p.pid)) { seen.add(p.pid); cands.push(p); } }; pool.slice(0, 40).forEach(add); ['PG', 'SG', 'SF', 'PF', 'C'].forEach(k => pool.filter(p => posHas(p.pos, k)).slice(0, 10).forEach(add));
+  const sc = cands.map(p => { const gain = flMatch(R.concat([p])).val - base; const scar = Math.max(...[...posSet(p.pos)].map(k => dep[k])); return { p, v: gain + 0.18 * p.pr + (R.length < 10 ? scar * (p.pr / 40) : 0) }; }).sort((a, b) => b.v - a.v);
+  if (!noisy) return sc[0].p;
+  const rd = Math.floor(D.picks.length / D.size), tau = (m.tau || (m.tau = 0.8 + Math.random() * 1.6)) * (rd < 2 ? 0.5 : 1), top = sc.slice(0, 5), w = top.map(c => Math.exp((c.v - top[0].v) / tau)); let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < top.length; i++) { r -= w[i]; if (r <= 0) return top[i].p; } return top[0].p;
+}
+function autoPick(D, mid){ const t = takenSet(D), q = (D.q && D.q[mid]) || []; for (const pid of q) if (!t.has(pid) && P(pid)) return P(pid); const m = mem(D, mid); return bestPick(D, mid, !m.human); }
+function say(D, mid, text){ D.chat.push({ mid, text: String(text).slice(0, 240), at: Date.now() }); D.chat = D.chat.slice(-60); }
+function newClock(D){ D.clockAt = Date.now(); D.cd = 1000 + Math.random() * 1700; D.pausedLeft = null; D.paused = false; }
+function doPick(D, mid, pid, auto){
+  if (D.status !== 'draft') return 'The draft isn\'t running'; if (D.paused) return 'The draft is paused'; if (onClock(D) !== mid) return 'It\'s not your pick';
+  const p = P(pid); if (!p) return 'Player not found'; if (takenSet(D).has(pid)) return 'Already drafted';
+  D.picks.push({ n: D.picks.length + 1, mid, pid, at: Date.now(), auto: !!auto }); newClock(D);
+  if (D.picks.length >= total(D)) { D.status = 'done'; say(D, null, 'The draft is complete. Check the recap for grades.'); }
+  return null;
+}
+function startDraft(D){
+  if (D.status !== 'lobby') return; const names = ['Court Jesters', 'Bucket Brigade', 'Paint Patrol', 'Glass Cleaners', 'Triple Threats', 'Fast Break FC', 'Zone Defense', 'Hoop Dreams', 'Rim Protectors', 'Splash Mountain', 'Backdoor Cuts', 'Dunk Dynasty'].sort(() => Math.random() - 0.5); let c = 0;
+  while (D.members.length < D.size) { const id = nextId(D); D.members.push({ id, team: names[c++ % names.length], owner: 'CPU', human: false }); D.order.push(id); }
+  if (D.orderMode === 'random') D.order = D.order.slice().sort(() => Math.random() - 0.5);
+  D.picks = []; D.status = 'draft'; newClock(D); say(D, null, 'The draft has started. ' + mem(D, onClock(D)).team + ' is on the clock.');
+}
+function act(D, mid, a){
+  const m = mem(D, mid); if (!m) return 'No such member'; const host = mid === D.host; let err = null;
+  if (a.a === 'pick') err = doPick(D, mid, +a.pid, false);
+  else if (a.a === 'queue') { D.q = D.q || {}; D.q[mid] = (a.q || []).map(Number).slice(0, 60); }
+  else if (a.a === 'auto') m.auto = !!a.v;
+  else if (a.a === 'team') { const t = String(a.team || '').trim().slice(0, 24); if (t) m.team = t; }
+  else if (a.a === 'chat' && String(a.text || '').trim()) say(D, mid, a.text);
+  else if (host && a.a === 'start') startDraft(D);
+  else if (host && a.a === 'settings' && D.status === 'lobby') { const n = Math.max(D.members.length, Math.min(12, +a.size || D.size)); D.size = n; D.rounds = Math.max(5, Math.min(Math.floor(POOL.players.length / n), +a.rounds || D.rounds)); D.pickSecs = a.pickSecs == null ? D.pickSecs : +a.pickSecs; D.type = a.type === 'linear' ? 'linear' : 'snake'; D.orderMode = a.orderMode === 'manual' ? 'manual' : 'random'; }
+  else if (host && a.a === 'move' && D.status === 'lobby') { const i = D.order.indexOf(a.id), j = i + (+a.d); if (i >= 0 && j >= 0 && j < D.order.length) { D.order.splice(j, 0, D.order.splice(i, 1)[0]); D.orderMode = 'manual'; } }
+  else if (host && a.a === 'addcpu' && D.status === 'lobby') { if (D.members.length < D.size) { const id = nextId(D); D.members.push({ id, team: 'CPU Team ' + D.members.length, owner: 'CPU', human: false }); D.order.push(id); } }
+  else if (host && a.a === 'kick' && D.status === 'lobby' && a.id !== D.host) { D.members = D.members.filter(x => x.id !== a.id); D.order = D.order.filter(x => x !== a.id); }
+  else if (host && a.a === 'pause' && D.status === 'draft' && !D.paused) { D.pausedLeft = D.pickSecs ? Math.max(0, D.clockAt + D.pickSecs * 1000 - Date.now()) : 0; D.paused = true; say(D, null, 'The commissioner paused the draft.'); }
+  else if (host && a.a === 'resume' && D.status === 'draft' && D.paused) { D.clockAt = Date.now() - (D.pickSecs ? D.pickSecs * 1000 - D.pausedLeft : 0); D.paused = false; D.pausedLeft = null; say(D, null, 'The draft is back on.'); }
+  else if (host && a.a === 'undo' && D.picks.length && D.status !== 'lobby') { const k = D.picks.pop(); D.status = 'draft'; newClock(D); say(D, null, 'Pick #' + k.n + ' (' + (P(k.pid) || {}).name + ') was undone by the commissioner.'); }
+  else if (host && a.a === 'autonow' && D.status === 'draft' && !D.paused) { const mm = onClock(D), p = autoPick(D, mm); if (p) doPick(D, mm, p.pid, true); }
+  else err = 'Not allowed right now';
+  return err;
+}
+function hostTick(D){
+  if (D.status !== 'draft' || D.paused) return false; const mid = onClock(D); if (!mid) return false; const m = mem(D, mid), el = Date.now() - D.clockAt; let go = false;
+  if (!m.human) go = el > (D.cd || 1200); else if (m.auto) go = el > 1500; else if (D.pickSecs && el > D.pickSecs * 1000) go = true;
+  if (!go) return false; const p = autoPick(D, mid); if (!p) return false; doPick(D, mid, p.pid, m.human); return true;
+}
+
+// ============ networking (host's browser is the server; friends connect with PeerJS/WebRTC) ============
+const NET = { D: null, role: null, me: null, status: 'idle', err: '', peer: null, conns: {}, hostConn: null, bc: null, cid: null, seats: {}, skew: 0, code: null };
+const useBC = () => LS.get('hld_tx', '') === 'bc';
+const loadPeerJs = () => new Promise(res => { if (window.Peer) return res(true); const s = document.createElement('script'); s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
+const pub = D => { const o = Object.assign({}, D); delete o.q; o.members = D.members.map(m => ({ id: m.id, team: m.team, owner: m.owner, human: m.human, auto: !!m.auto })); o.sent = Date.now(); return o; };
+const sendHost = m => { if (NET.bc) NET.bc.postMessage({ to: 'host', from: NET.cid, m }); else if (NET.hostConn && NET.hostConn.open) NET.hostConn.send(m); };
+function broadcast(){ if (NET.role !== 'host' || !NET.D) return; const m = { t: 'state', D: pub(NET.D) }; if (NET.bc) NET.bc.postMessage({ to: '*', from: 'host', m }); else Object.values(NET.conns).forEach(c => { try { if (c.open) c.send(m); } catch (e) {} }); }
+function commit(){ if (!NET.D) return; if (NET.role === 'host') { LS.set('hld_h_' + NET.D.code, NET.D); broadcast(); } afterState(); render(); }
+function hostMsg(cid, send, m){
+  const D = NET.D; if (!D) return;
+  if (m.t === 'hello') {
+    let seat = m.mid ? D.members.find(x => x.id === m.mid && x.token && x.token === m.token) : null;
+    if (!seat && D.status === 'lobby' && D.members.length < D.size) { seat = { id: nextId(D), team: String(m.team || 'Team').slice(0, 24), owner: String(m.owner || 'Guest').slice(0, 20), human: true, token: tok() }; D.members.push(seat); D.order.push(seat.id); say(D, null, seat.owner + ' joined.'); }
+    NET.seats[cid] = seat ? seat.id : null; send({ t: 'welcome', mid: seat ? seat.id : null, token: seat ? seat.token : null, D: pub(D), pool: { id: POOL.id, label: POOL.label, rows: deflate() }, now: Date.now() }); commit();
+  } else if (m.t === 'act') { const mid = NET.seats[cid]; if (!mid) return; const e = act(D, mid, m.a); if (e) send({ t: 'err', msg: e }); commit(); }
+}
+async function hostStart(D){
+  NET.D = D; NET.role = 'host'; NET.me = { id: D.host }; NET.status = 'starting'; NET.err = ''; LS.set('hld_host', D.code); LS.set('hld_h_' + D.code, D);
+  if (useBC()) { NET.bc = new BroadcastChannel('hld-' + D.code); NET.bc.onmessage = ev => { const d = ev.data; if (d.to === 'host') hostMsg(d.from, m => NET.bc.postMessage({ to: d.from, from: 'host', m }), d.m); }; NET.status = 'online'; render(); return; }
+  if (!(await loadPeerJs())) { NET.status = 'offline'; NET.err = 'Couldn\'t reach the connection service (needs internet). You can still draft against computer teams, but friends can\'t join until it works.'; render(); return; }
+  const peer = new Peer('hld-' + D.code); NET.peer = peer;
+  peer.on('open', () => { NET.status = 'online'; render(); });
+  peer.on('connection', c => { NET.conns[c.peer] = c; c.on('data', m => hostMsg(c.peer, x => { try { c.send(x); } catch (e) {} }, m)); c.on('close', () => { delete NET.conns[c.peer]; }); });
+  peer.on('disconnected', () => { NET.status = 'reconnecting'; render(); try { peer.reconnect(); } catch (e) {} });
+  peer.on('error', e => { NET.status = 'offline'; NET.err = e.type === 'unavailable-id' ? 'This draft is already open in another tab or browser. Close that one first.' : 'Connection problem (' + e.type + '). Retrying…'; render(); if (e.type !== 'unavailable-id') setTimeout(() => { if (NET.role === 'host') hostStart(NET.D); }, 5000); });
+}
+async function joinDraft(code, team, owner){
+  code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length < 4) { NET.err = 'Enter the draft code'; render(); return; }
+  const saved = LS.get('hld_me_' + code, null); Object.assign(NET, { role: 'guest', code, status: 'connecting', err: '', D: null }); LS.set('hld_name', { owner, team }); render();
+  const hello = { t: 'hello', team, owner, mid: saved && saved.mid, token: saved && saved.token };
+  const onMsg = m => {
+    if (m.t === 'welcome') { NET.me = m.mid ? { id: m.mid, token: m.token } : null; NET.skew = m.now - Date.now(); if (m.pool) { inflate(m.pool.rows); POOL.label = m.pool.label; } if (m.mid) LS.set('hld_me_' + code, { mid: m.mid, token: m.token }); LS.set('hld_join', code); NET.D = m.D; NET.status = 'online'; afterState(); render(); }
+    else if (m.t === 'state') { NET.D = m.D; NET.skew = m.D.sent - Date.now(); NET.status = 'online'; afterState(); render(); }
+    else if (m.t === 'err') { if (!NET.D) { NET.status = 'offline'; NET.err = m.msg; } else toast(m.msg); render(); }
+  };
+  if (useBC()) { NET.cid = 'g' + tok(); NET.bc = new BroadcastChannel('hld-' + code); NET.bc.onmessage = ev => { const d = ev.data; if (d.to === NET.cid || d.to === '*') onMsg(d.m); }; NET.hostConn = { open: true }; sendHost(hello); return; }
+  if (!(await loadPeerJs())) { NET.status = 'offline'; NET.err = 'Couldn\'t reach the connection service. Check your internet and try again.'; render(); return; }
+  const peer = new Peer(); NET.peer = peer;
+  peer.on('open', () => { const c = peer.connect('hld-' + code, { reliable: true }); NET.hostConn = c; let up = false;
+    const t = setTimeout(() => { if (!up) { NET.status = 'offline'; NET.err = 'Couldn\'t reach the host. Make sure they have the draft open, then try again.'; render(); } }, 15000);
+    c.on('open', () => { up = true; clearTimeout(t); c.send(hello); }); c.on('data', onMsg);
+    c.on('close', () => { NET.status = 'reconnecting'; render(); setTimeout(() => { if (NET.role === 'guest' && NET.code === code) joinDraft(code, team, owner); }, 3500); }); });
+  peer.on('error', e => { NET.status = 'offline'; NET.err = e.type === 'peer-unavailable' ? 'No draft is open with that code right now. Check the code and make sure the host has the page open.' : 'Connection problem (' + e.type + ').'; render(); });
+}
+function send(a){ if (NET.role === 'host') { const e = act(NET.D, NET.me.id, a); if (e) toast(e); commit(); } else if (NET.role === 'guest' && NET.me) { if (!NET.hostConn || NET.status !== 'online') { toast('Not connected to the host'); return; } sendHost({ t: 'act', a }); } }
+function leave(){
+  if (!confirm(NET.role === 'host' ? 'Delete this draft for everyone? This can\'t be undone.' : 'Leave this draft on this device?')) return;
+  try { if (NET.peer) NET.peer.destroy(); if (NET.bc) NET.bc.close(); } catch (e) {}
+  if (NET.role === 'host' && NET.D) { LS.del('hld_h_' + NET.D.code); LS.del('hld_pool_' + NET.D.code); LS.del('hld_host'); } else { LS.del('hld_join'); }
+  Object.assign(NET, { D: null, me: null, role: null, status: 'idle', peer: null, conns: {}, hostConn: null, bc: null, err: '' }); location.hash = ''; render();
+}
+function resume(){
+  const h = LS.get('hld_host', null), j = LS.get('hld_join', null);
+  if (h) { const D = LS.get('hld_h_' + h, null); if (D) { const pl = LS.get('hld_pool_' + h, null); if (pl) { inflate(pl.rows); POOL.label = pl.label; } hostStart(D); return true; } }
+  if (j && LS.get('hld_me_' + j, null)) { const n = LS.get('hld_name', {}); joinDraft(j, n.team || '', n.owner || ''); return true; }
+  return false;
+}
+setInterval(() => { if (NET.role === 'host' && NET.D) { try { if (hostTick(NET.D)) commit(); } catch (e) { console.error(e); } } tickClock(); }, 500);
+
+// ============ UI ============
+const UI = { tab: 'players', q: '', pos: 'ALL', sort: 'rk', conf: null, rt: null, recap: false, queue: [], form: LS.get('hld_form', { size: 8, rounds: 14, secs: 60, type: 'snake', order: 'random' }), saves: [], poolSel: 'builtin', turnFor: null };
+const me = () => NET.me && NET.me.id; const D_ = () => NET.D;
+const clockLeft = D => D.paused ? (D.pausedLeft || 0) / 1000 : Math.max(0, Math.ceil((D.clockAt + D.pickSecs * 1000 - (Date.now() + NET.skew)) / 1000));
+function tickClock(){ const D = NET.D; if (!D || D.status !== 'draft') return; const el = $('dclk'); if (!el) return; if (!D.pickSecs) { el.textContent = '∞'; return; } const left = clockLeft(D); el.textContent = left; const rg = $('dring'); if (rg) { rg.style.setProperty('--p', (left / D.pickSecs * 360) + 'deg'); rg.classList.toggle('low', left <= 10 && !D.paused); } }
+function beep(){ try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.connect(g); g.connect(a.destination); o.type = 'sine'; o.frequency.value = 880; g.gain.setValueAtTime(.001, a.currentTime); g.gain.exponentialRampToValueAtTime(.25, a.currentTime + .02); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .6); o.start(); o.stop(a.currentTime + .65); } catch (e) {} }
+function afterState(){ const D = NET.D; if (!D) return; const mine = D.status === 'draft' && !D.paused && onClock(D) === me() && me(); const key = mine ? D.picks.length : null; if (mine && UI.turnFor !== key) { UI.turnFor = key; beep(); } if (!mine) UI.turnFor = null; document.title = mine ? '🏀 YOUR PICK · Hoop Land Draft' : 'Hoop Land Draft'; }
+function setStatus(){ const s = $('status'); const D = NET.D; if (!D) { s.innerHTML = ''; return; } const st = NET.status; s.innerHTML = `<span class="pill"><span class="dotc ${st === 'online' ? 'on' : st === 'offline' ? 'off' : 'warn'}"></span>${st === 'online' ? (NET.role === 'host' ? 'Hosting' : 'Connected') : st === 'offline' ? 'Offline' : 'Connecting…'}</span> <span class="pill">Code <b style="color:#fff;letter-spacing:.15em">${esc(D.code)}</b></span> <button class="btn sm" onclick="leave()">${NET.role === 'host' ? 'Delete draft' : 'Leave'}</button>`; }
+let _lastHTML = '';
+function render(){
+  const a = document.activeElement, id = a && a.id, ss = a && a.selectionStart; const sc = {}; document.querySelectorAll('[data-sc]').forEach(e => sc[e.dataset.sc] = e.scrollTop);
+  const D = NET.D; setStatus(); let h;
+  if (!D) h = landing(); else if (D.status === 'lobby') h = lobby(D); else h = room(D);
+  const app = $('app'); if (h !== _lastHTML) { app.innerHTML = h; _lastHTML = h; }
+  document.querySelectorAll('[data-sc]').forEach(e => { if (sc[e.dataset.sc] != null) e.scrollTop = sc[e.dataset.sc]; });
+  if (id && $(id)) { $(id).focus(); try { if (ss != null) $(id).setSelectionRange(ss, ss); } catch (e) {} }
+  tickClock(); const c = document.querySelector('.chat'); if (c && !c._s) { c.scrollTop = c.scrollHeight; }
+}
+const optPool = () => { const o = [`<option value="builtin" ${UI.poolSel === 'builtin' ? 'selected' : ''}>NBA player pool (approximate stats)</option>`]; (UI.saves || []).forEach(s => (s.leagues || []).forEach(lg => { const v = `${s.id}|${lg}`; o.push(`<option value="${esc(v)}" ${UI.poolSel === v ? 'selected' : ''}>Hoop Land · ${esc(s.name)} · ${lg === 'college' ? 'College' : 'Pro'}</option>`); })); if (UI.fileLabel) o.push(`<option value="file" ${UI.poolSel === 'file' ? 'selected' : ''}>File · ${esc(UI.fileLabel)}</option>`); return o.join(''); };
+function landing(){
+  const f = UI.form, nm = LS.get('hld_name', {}), hash = (location.hash.match(/join=([A-Za-z0-9]+)/) || [])[1] || '';
+  return `<div class="hero"><h2>Draft with your friends</h2><p>Make a draft room, send the code, and take turns picking. Snake draft, pick clock, queue, auto-pick and computer teams to fill empty seats. No account, no server.</p></div>
+  ${NET.err ? `<div class="err">${esc(NET.err)}</div>` : ''}
+  <div class="grid2"><div class="card"><div class="ch"><h3>Create a draft</h3></div><div class="pad">
+    <div class="row2"><label class="f"><span>Your name</span><input class="in" id="c-own" value="${esc(nm.owner || '')}" placeholder="Hank" maxlength="20"></label><label class="f"><span>Your team name</span><input class="in" id="c-team" value="${esc(nm.team || '')}" placeholder="Hank's Hoopers" maxlength="24"></label></div>
+    <div class="row3"><label class="f"><span>Teams</span><select class="in" id="c-size" onchange="fm()">${[2, 3, 4, 5, 6, 8, 10, 12].map(n => `<option ${f.size === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="f"><span>Roster spots</span><select class="in" id="c-rounds" onchange="fm()">${[10, 12, 13, 14, 15].map(n => `<option ${f.rounds === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="f"><span>Pick clock</span><select class="in" id="c-secs" onchange="fm()">${[[30, '30 sec'], [45, '45 sec'], [60, '60 sec'], [90, '90 sec'], [120, '2 min'], [0, 'No clock']].map(([v, t]) => `<option value="${v}" ${f.secs === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
+    <div class="row2"><label class="f"><span>Draft type</span><select class="in" id="c-type" onchange="fm()"><option value="snake" ${f.type === 'snake' ? 'selected' : ''}>Snake (order reverses)</option><option value="linear" ${f.type === 'linear' ? 'selected' : ''}>Linear (same order)</option></select></label><label class="f"><span>Draft order</span><select class="in" id="c-order" onchange="fm()"><option value="random" ${f.order === 'random' ? 'selected' : ''}>Randomize at start</option><option value="manual" ${f.order === 'manual' ? 'selected' : ''}>Set it myself</option></select></label></div>
+    <label class="f"><span>Player pool</span><select class="in" id="c-pool" onchange="UI.poolSel=this.value;pickPool(this.value)">${optPool()}</select></label>
+    <div class="note" style="margin:-4px 0 14px">${esc(POOL.label)} · ${POOL.players.length} players. <a href="javascript:void 0" onclick="$('pfile').click()">Load a Hoop Land players file…</a><input type="file" id="pfile" accept=".js,.json" style="display:none" onchange="loadFile(this.files[0])"></div>
+    <button class="btn go wide" onclick="createDraft()">Create draft room</button></div></div>
+  <div><div class="card"><div class="ch"><h3>Join a friend's draft</h3></div><div class="pad">
+    <label class="f"><span>Draft code</span><input class="in" id="j-code" value="${esc(hash)}" placeholder="ABCDE" maxlength="8" style="letter-spacing:.3em;font-weight:800;text-transform:uppercase;font-size:18px"></label>
+    <div class="row2"><label class="f"><span>Your name</span><input class="in" id="j-own" value="${esc(nm.owner || '')}" maxlength="20"></label><label class="f"><span>Your team name</span><input class="in" id="j-team" value="${esc(nm.team || '')}" maxlength="24"></label></div>
+    <button class="btn go wide" onclick="doJoin()">Join draft</button></div></div>
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>How it works</h3></div><div class="pad"><ol class="steps"><li><span><b>The host creates the room</b> and sends the code or invite link.</span></li><li><span><b>Friends join</b> from their own device. Empty seats are filled by computer teams.</span></li><li><span><b>Draft.</b> The host's browser runs the room, so the host keeps this page open until the draft ends.</span></li></ol></div></div></div></div>`;
+}
+function fm(){ UI.form = { size: +$('c-size').value, rounds: +$('c-rounds').value, secs: +$('c-secs').value, type: $('c-type').value, order: $('c-order').value }; LS.set('hld_form', UI.form); }
+async function pickPool(v){
+  if (v === 'builtin') { builtinPool(); render(); return; } if (v === 'file') return;
+  const [id, lg] = v.split('|'); window.HLB_PLAYERS = d => { if (d && d.players) { hlPool(d, (UI.saves.find(s => s.id === id) || {}).name + ' · ' + (lg === 'college' ? 'College' : 'Pro')); } };
+  await new Promise(res => { const s = document.createElement('script'); s.src = `saves/${id}/players_${lg}.js?t=${Date.now()}`; s.onload = res; s.onerror = () => { toast('Couldn\'t load that players file'); res(); }; document.head.appendChild(s); }); render();
+}
+function loadFile(f){ if (!f) return; const rd = new FileReader(); rd.onload = () => { try { let got = null; new Function('HLB_PLAYERS', String(rd.result))(d => got = d); if (!got) got = JSON.parse(String(rd.result)); if (!got.players) throw 0; hlPool(got, f.name); UI.fileLabel = f.name; UI.poolSel = 'file'; render(); } catch (e) { toast('That doesn\'t look like a Hoop Land players file'); } }; rd.readAsText(f); }
+function createDraft(){
+  fm(); const own = $('c-own').value.trim() || 'Commissioner', team = $('c-team').value.trim() || (own + '\'s Team'); LS.set('hld_name', { owner: own, team });
+  const f = UI.form; const rounds = Math.min(f.rounds, Math.floor(POOL.players.length / f.size)); if (rounds < 5) { NET.err = 'That player pool is too small for that many teams.'; render(); return; }
+  const host = { id: 'm1', team, owner: own, human: true, token: tok() };
+  const D = { v: 1, code: mkCode(), size: f.size, rounds, pickSecs: f.secs, type: f.type, orderMode: f.order, status: 'lobby', host: 'm1', members: [host], order: ['m1'], picks: [], q: {}, chat: [], clockAt: 0, paused: false, created: Date.now() };
+  LS.set('hld_pool_' + D.code, { id: POOL.id, label: POOL.label, rows: deflate() }); NET.err = ''; hostStart(D);
+}
+function doJoin(){ const own = $('j-own').value.trim() || 'Guest', team = $('j-team').value.trim() || (own + '\'s Team'); joinDraft($('j-code').value, team, own); }
+function cp(t, btn){ try { navigator.clipboard.writeText(t).then(() => { if (btn) btn.textContent = 'Copied!'; }); } catch (e) { const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); if (btn) btn.textContent = 'Copied!'; } }
+const inviteUrl = D => location.protocol === 'file:' ? '' : location.href.split('#')[0] + '#join=' + D.code;
+function lobby(D){
+  const host = NET.role === 'host', mine = me(), u = inviteUrl(), humans = D.members.filter(m => m.human).length;
+  const seats = D.order.map((id, i) => { const m = mem(D, id); if (!m) return ''; return `<div class="seat"><span class="n">${i + 1}</span><span class="av ${m.human ? '' : 'cpu'}">${esc(initials(m.team))}</span><div style="flex:1;min-width:0"><b>${esc(m.team)}${m.id === D.host ? '<span class="tag host">Host</span>' : ''}${m.id === mine ? '<span class="tag you">You</span>' : ''}</b><small class="muted">${m.human ? esc(m.owner) : 'Computer team'}</small></div>${host && D.orderMode === 'manual' ? `<span class="mv"><button class="btn sm" onclick="send({a:'move',id:'${m.id}',d:-1})">↑</button><button class="btn sm" onclick="send({a:'move',id:'${m.id}',d:1})">↓</button></span>` : ''}${m.id === mine ? `<button class="btn sm" onclick="const n=prompt('Team name','${esc(m.team).replace(/'/g, '')}');if(n)send({a:'team',team:n})">Rename</button>` : ''}${host && m.id !== D.host ? `<button class="btn sm" onclick="send({a:'kick',id:'${m.id}'})">Remove</button>` : ''}</div>`; }).join('');
+  const empty = Array.from({ length: D.size - D.members.length }, () => `<div class="seat"><span class="n">·</span><span class="av cpu">?</span><div style="flex:1"><b class="faint">Open seat</b><small class="muted">A computer team fills it when the draft starts</small></div></div>`).join('');
+  const set = host ? `<div class="card" style="margin-top:14px"><div class="ch"><h3>Draft settings</h3></div><div class="pad"><div class="row3"><label class="f"><span>Teams</span><select class="in" id="s-size" onchange="sets()">${[2, 3, 4, 5, 6, 8, 10, 12].filter(n => n >= D.members.length).map(n => `<option ${D.size === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="f"><span>Roster spots</span><select class="in" id="s-rounds" onchange="sets()">${[10, 12, 13, 14, 15].filter(n => n * D.size <= POOL.players.length).map(n => `<option ${D.rounds === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="f"><span>Pick clock</span><select class="in" id="s-secs" onchange="sets()">${[[30, '30 sec'], [45, '45 sec'], [60, '60 sec'], [90, '90 sec'], [120, '2 min'], [0, 'No clock']].map(([v, t]) => `<option value="${v}" ${D.pickSecs === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div><div class="row2"><label class="f"><span>Type</span><select class="in" id="s-type" onchange="sets()"><option value="snake" ${D.type === 'snake' ? 'selected' : ''}>Snake</option><option value="linear" ${D.type === 'linear' ? 'selected' : ''}>Linear</option></select></label><label class="f"><span>Draft order</span><select class="in" id="s-order" onchange="sets()"><option value="random" ${D.orderMode === 'random' ? 'selected' : ''}>Randomize at start</option><option value="manual" ${D.orderMode === 'manual' ? 'selected' : ''}>Set it myself</option></select></label></div><div class="note">Pool: ${esc(POOL.label)} · ${POOL.players.length} players</div></div></div>` : `<div class="card pad note" style="margin-top:14px"><b>${D.size} teams · ${D.rounds} rounds · ${D.type === 'snake' ? 'Snake' : 'Linear'} · ${D.pickSecs ? D.pickSecs + 's clock' : 'No clock'}</b><br>Waiting for the host to start the draft.</div>`;
+  return `<div class="hero" style="padding-top:6px"><h2>${host ? 'Waiting for your friends' : 'You\'re in'}</h2><p>${host ? 'Send the code below. When everyone is here, start the draft. Open seats are filled by computer teams.' : 'The host will start the draft when everyone is ready.'}</p></div>
+  ${NET.err ? `<div class="err">${esc(NET.err)}</div>` : ''}
+  <div class="grid2"><div><div class="card"><div class="ch"><h3>Teams · ${humans} human</h3><span class="muted" style="font-size:12px">${D.members.length} of ${D.size} seats</span></div>${seats}${empty}</div>${host && D.members.length < D.size ? `<button class="btn" style="margin-top:10px" onclick="send({a:'addcpu'})">+ Add a computer team</button>` : ''}${set}</div>
+  <div><div class="card"><div class="ch"><h3>Invite friends</h3></div><div class="pad"><div class="code">${esc(D.code)}</div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" onclick="cp('${esc(D.code)}',this)">Copy code</button>${u ? `<button class="btn" style="flex:1" onclick="cp('${esc(u)}',this)">Copy invite link</button>` : ''}</div><div class="note" style="margin-top:12px">${u ? 'Friends open the link, or open this page and type the code.' : 'Friends open this page and type the code. (Host the file on a website to get a one-tap invite link.)'}</div></div></div>
+  ${host ? `<button class="btn go wide" style="margin-top:14px" ${NET.status === 'online' ? '' : 'disabled'} onclick="send({a:'start'})">Start the draft</button><div class="note" style="margin-top:8px">${NET.status === 'online' ? 'Humans: ' + humans + ' · Computer: ' + (D.size - humans) : 'Connecting to the friend service…'}</div>` : ''}
+  <div class="card" style="margin-top:14px"><div class="ch"><h3>League chat</h3></div>${chatBox(D)}</div></div></div>`;
+}
+function sets(){ send({ a: 'settings', size: +$('s-size').value, rounds: +$('s-rounds').value, pickSecs: +$('s-secs').value, type: $('s-type').value, orderMode: $('s-order').value }); }
+function chatBox(D){ return `<div class="chat" data-sc="chat">${D.chat.slice(-40).map(c => c.mid ? `<div><b>${esc((mem(D, c.mid) || {}).team || '?')}</b> ${esc(c.text)}</div>` : `<div class="sys">${esc(c.text)}</div>`).join('') || '<div class="faint">Talk some trash.</div>'}</div><div class="fbar"><input class="in" id="chat" placeholder="Message the room" onkeydown="if(event.key==='Enter')sayIt()">${NET.me ? '<button class="btn sm" onclick="sayIt()">Send</button>' : ''}</div>`; }
+function sayIt(){ const i = $('chat'); if (i && i.value.trim() && NET.me) { send({ a: 'chat', text: i.value.trim() }); i.value = ''; } }
+// queue (kept in this browser, mirrored to the host so auto-pick can use it)
+function qLoad(){ UI.queue = LS.get('hld_q_' + (NET.D || {}).code + '_' + me(), []); }
+function qSave(){ LS.set('hld_q_' + NET.D.code + '_' + me(), UI.queue); if (NET.me) send({ a: 'queue', q: UI.queue }); render(); }
+function qTog(pid){ if (UI.queueFor !== NET.D.code) { UI.queueFor = NET.D.code; qLoad(); } const i = UI.queue.indexOf(pid); if (i >= 0) UI.queue.splice(i, 1); else UI.queue.push(pid); qSave(); }
+function qMove(pid, d){ const i = UI.queue.indexOf(pid), j = i + d; if (i < 0 || j < 0 || j >= UI.queue.length) return; UI.queue.splice(j, 0, UI.queue.splice(i, 1)[0]); qSave(); }
+function pickIt(pid){ if (UI.conf === pid) { UI.conf = null; send({ a: 'pick', pid }); } else { UI.conf = pid; render(); clearTimeout(pickIt.t); pickIt.t = setTimeout(() => { UI.conf = null; render(); }, 4000); } }
+const faceH = p => `<span class="face" style="background:${esc(p.c)}">${esc(initials(p.name))}</span>`;
+function room(D){
+  if (UI.queueFor !== D.code) { UI.queueFor = D.code; qLoad(); }
+  const sz = D.size, tot = total(D), mid = onClock(D), mm = me(), mine = mid === mm && mm, live = D.status === 'draft', done = D.status === 'done', host = NET.role === 'host';
+  if (done && UI.recap) return recap(D);
+  const t = takenSet(D), rnd = Math.min(D.rounds, Math.floor(D.picks.length / sz) + 1), pct = Math.round(D.picks.length / tot * 100);
+  const grid = Array.from({ length: D.rounds }, (_, r) => `<tr><th class="rd"><b>${r + 1}</b><small>${D.type === 'snake' ? (r % 2 ? '←' : '→') : ''}</small></th>${D.order.map((id, ci) => { const idx = r * sz + (D.type === 'snake' && r % 2 ? sz - 1 - ci : ci); const pk = D.picks[idx]; const p = pk ? P(pk.pid) : null; const cur = live && idx === D.picks.length;
+    return `<td class="${p ? posCls(p.pos) : ''}${cur ? ' cur' : ''}${pk && pk.mid === mm ? ' mine' : ''}" title="${p ? esc(p.name + ' · ' + p.pos + ' · ' + p.tm + ' · ' + p.fp + ' fp/g') : ''}"><span class="pn">${idx + 1}</span>${p ? `<b>${esc(p.name.split(' ').slice(-1)[0].replace(/^(Jr\.|III|II|Sr\.)$/, p.name.split(' ').slice(-2)[0]))}</b><small>${esc(p.name.split(' ')[0][0])}. · ${esc(p.pos.replace(/,/g, '/'))} · ${esc(p.tm)}</small>` : cur ? '<em>ON THE CLOCK</em>' : ''}</td>`; }).join('')}</tr>`).join('');
+  const last = D.picks.slice(-8).reverse().map(k => { const p = P(k.pid), m = mem(D, k.mid); return p ? `<div class="tk ${posCls(p.pos)}"><small>#${k.n} · ${esc(m ? m.team : '?')}${k.auto ? ' · auto' : ''}</small><b>${esc(p.name)}</b><span>${esc(p.pos.replace(/,/g, '/'))} · ${esc(p.tm)}</span></div>` : ''; }).join('');
+  const mmem = mid ? mem(D, mid) : null, left = D.pickSecs ? clockLeft(D) : null;
+  const head = live ? `<div class="dh ${mine ? 'mine' : ''}"><div class="dh1"><span class="dpill ${D.paused ? 'pz' : ''}">${D.paused ? 'PAUSED' : mine ? 'YOUR PICK' : 'ON THE CLOCK'}</span><div class="dteam"><span class="dav">${esc(initials(mmem.team))}</span><div><b>${mine ? 'You\'re on the clock' : esc(mmem.team)}</b><small>${esc(mmem.human ? mmem.owner : 'Computer team')}${mmem.auto ? ' · auto-draft on' : ''} · Round ${rnd} of ${D.rounds} · Pick ${D.picks.length + 1} of ${tot}</small></div></div><div class="dprog"><i style="width:${pct}%"></i></div>
+    ${host ? `<div class="ctl">${D.paused ? '<button class="btn sm" onclick="send({a:\'resume\'})">▶ Resume</button>' : '<button class="btn sm" onclick="send({a:\'pause\'})">❚❚ Pause</button>'}<button class="btn sm" onclick="send({a:\'autonow\'})">Auto-pick now</button><button class="btn sm" ${D.picks.length ? '' : 'disabled'} onclick="if(confirm('Undo the last pick?'))send({a:\'undo\'})">↶ Undo last pick</button></div>` : ''}</div>
+    <div class="dring" id="dring" style="--p:${D.pickSecs && left != null ? left / D.pickSecs * 360 : 360}deg"><span id="dclk" class="dclk">${D.pickSecs ? left : '∞'}</span><small>${D.pickSecs ? 'sec' : 'no clock'}</small></div></div>`
+    : `<div class="dh done"><div class="dh1"><span class="dpill ok">DRAFT COMPLETE</span><div class="dteam"><div><b>${tot} picks made</b><small>Every roster is set.</small></div></div><div class="ctl"><button class="btn sm" onclick="UI.recap=true;render()">See results and grades ›</button>${host ? '<button class="btn sm" onclick="if(confirm(\'Undo the last pick and reopen the draft?\'))send({a:\'undo\'})">↶ Undo last pick</button>' : ''}</div></div></div>`;
+  return `${head}${NET.err ? `<div class="err" style="margin-top:12px">${esc(NET.err)}</div>` : ''}${last ? `<div class="dtkr"><small class="faint">Recent picks</small><div class="dtks">${last}</div></div>` : ''}
+  <div class="layout"><div class="card"><div class="ch"><h3>Draft board</h3><span class="muted" style="font-size:12px"><i class="ptag pG">G</i><i class="ptag pF">F</i><i class="ptag pC">C</i> your picks outlined</span></div><div style="overflow-x:auto" data-sc="board"><table class="bd"><tr><th></th>${D.order.map(id => { const m = mem(D, id); return `<th class="${id === mm ? 'mine' : ''}"><span class="hd">${esc(m ? m.team : '?')}</span><small>${esc(m ? (m.human ? m.owner : 'CPU') : '')}</small></th>`; }).join('')}</tr>${grid}</table></div></div>
+  <div class="card">${side(D, t, mine, live)}</div></div>`;
+}
+function side(D, t, mine, live){
+  const mm = me(), tabs = [['players', 'Players'], ['queue', 'Queue' + (UI.queue.length ? ' (' + UI.queue.length + ')' : '')], ['roster', 'Rosters'], ['chat', 'Chat']];
+  const th = `<div class="tabs">${tabs.map(([k, n]) => `<button class="chip ${UI.tab === k ? 'on' : ''}" onclick="UI.tab='${k}';render()">${n}</button>`).join('')}${NET.me ? `<span style="flex:1"></span><label class="chip ${((mem(D, mm) || {}).auto) ? 'on' : ''}" style="cursor:pointer" title="Let the computer pick for you from your queue, then best available"><input type="checkbox" style="display:none" ${((mem(D, mm) || {}).auto) ? 'checked' : ''} onchange="send({a:'auto',v:this.checked})">Auto-draft</label>` : ''}</div>`;
+  const row = (p, i, showRk) => { const inQ = UI.queue.includes(p.pid); return `<div class="pr ${posCls(p.pos)}"><span class="rk">${showRk ? p.rk : i + 1}</span><span class="pl">${faceH(p)}<span><b>${esc(p.name)}</b><small>${esc(p.tm)} · ${posTag(p.pos)} ${p.ppg.toFixed(1)} / ${p.rpg.toFixed(1)} / ${p.apg.toFixed(1)}</small></span></span><span class="fp"><b>${p.fp}</b><small>fp/g</small></span>${NET.me ? `<button class="star ${inQ ? 'on' : ''}" title="${inQ ? 'Remove from queue' : 'Add to queue'}" onclick="qTog(${p.pid})">${inQ ? '★' : '☆'}</button>` : ''}${live && NET.me ? `<button class="dr ${mine ? (UI.conf === p.pid ? 'cf' : 'go') : ''}" ${mine ? '' : 'disabled'} onclick="pickIt(${p.pid})">${UI.conf === p.pid ? 'Confirm?' : 'Draft'}</button>` : ''}</div>`; };
+  let body;
+  if (UI.tab === 'queue') { const l = UI.queue.map(P).filter(p => p && !t.has(p.pid)); body = `<div class="note pad">Your queue is drafted from the top when your clock runs out or Auto-draft is on. Star players in the list to add them.</div><div class="flist" data-sc="qlist">${l.map((p, i) => `<div class="pr ${posCls(p.pos)}"><span class="qn">${i + 1}</span><span class="pl">${faceH(p)}<span><b>${esc(p.name)}</b><small>${esc(p.tm)} · ${posTag(p.pos)}</small></span></span><span class="fp"><b>${p.fp}</b><small>fp/g</small></span><button class="btn sm" onclick="qMove(${p.pid},-1)">↑</button><button class="btn sm" onclick="qMove(${p.pid},1)">↓</button><button class="star on" onclick="qTog(${p.pid})">★</button></div>`).join('') || '<div class="pad muted">Nothing queued yet.</div>'}</div>`; }
+  else if (UI.tab === 'roster') { const sel = UI.rt && mem(D, UI.rt) ? UI.rt : (mm || D.order[0]); const R = rosterOf(D, sel), mt = flMatch(R); const lu = {}; for (const sl in mt.slotP) lu[mt.slotP[sl].pid] = sl; const rest = R.filter(p => !lu[p.pid]);
+    body = `<div class="fbar"><select class="in" onchange="UI.rt=this.value;render()">${D.order.map(id => `<option value="${id}" ${id === sel ? 'selected' : ''}>${esc(mem(D, id).team)}${id === mm ? ' (you)' : ''}</option>`).join('')}</select></div>
+    <div class="needs">${['PG', 'SG', 'SF', 'PF', 'C'].map(k => { const h = R.filter(p => posHas(p.pos, k)).length; return `<span class="nd ${h >= 2 ? 'ok' : ''}">${k} ${h}</span>`; }).join('')}<span class="nd ${mt.n >= 10 ? 'ok' : ''}">Starters ${mt.n}/10</span></div>
+    <div class="flist" data-sc="rlist">${STARTSL.map(sl => { const p = mt.slotP[sl]; return `<div class="pr ${p ? posCls(p.pos) : ''}"><span class="rk" style="width:34px">${sl[0] === 'U' ? 'UTIL' : sl}</span>${p ? `<span class="pl">${faceH(p)}<span><b>${esc(p.name)}</b><small>${esc(p.tm)} · ${posTag(p.pos)}</small></span></span><span class="fp"><b>${p.fp}</b><small>fp/g</small></span>` : '<span class="pl faint">Empty</span>'}</div>`; }).join('')}${rest.map((p, i) => `<div class="pr ${posCls(p.pos)}" style="opacity:.65"><span class="rk" style="width:34px">${i < 3 ? 'BN' : 'IR'}</span><span class="pl">${faceH(p)}<span><b>${esc(p.name)}</b><small>${esc(p.tm)} · ${posTag(p.pos)}</small></span></span><span class="fp"><b>${p.fp}</b><small>fp/g</small></span></div>`).join('')}</div>`; }
+  else if (UI.tab === 'chat') body = chatBox(D);
+  else { let pool = POOL.players.filter(p => !t.has(p.pid)); const q = UI.q.toLowerCase(); if (UI.pos !== 'ALL') pool = pool.filter(p => posHas(p.pos, UI.pos)); if (q) pool = pool.filter(p => p.name.toLowerCase().includes(q) || p.tm.toLowerCase() === q);
+    const sk = { rk: null, fp: p => -p.fp, ppg: p => -p.ppg, rpg: p => -p.rpg, apg: p => -p.apg, sb: p => -(4 * p.spg + 4 * p.bpg), tpm: p => -p.tpm }[UI.sort]; if (sk) pool = pool.slice().sort((a, b) => sk(a) - sk(b));
+    body = `<div class="fbar"><input class="in" id="psearch" placeholder="Search players or team" value="${esc(UI.q)}" oninput="UI.q=this.value;clearTimeout(UI.qt);UI.qt=setTimeout(render,200)"><select class="in" style="flex:none;width:112px" onchange="UI.sort=this.value;render()">${[['rk', 'Rank'], ['fp', 'Fantasy avg'], ['ppg', 'Points'], ['rpg', 'Rebounds'], ['apg', 'Assists'], ['sb', 'Stl + Blk'], ['tpm', '3-pointers']].map(([v, n]) => `<option value="${v}" ${UI.sort === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div><div class="tabs" style="padding-top:0;border:0">${['ALL', 'PG', 'SG', 'SF', 'PF', 'C'].map(x => `<button class="chip ${UI.pos === x ? 'on' : ''}" onclick="UI.pos='${x}';render()">${x}</button>`).join('')}</div>
+    <div class="flist" data-sc="plist">${pool.slice(0, 60).map((p, i) => row(p, i, true)).join('') || '<div class="pad muted">No players match.</div>'}</div>`; }
+  return th + body;
+}
+// ---- recap ----
+function grade(z){ return z >= 1.3 ? 'A+' : z >= 0.8 ? 'A' : z >= 0.4 ? 'B+' : z >= 0.05 ? 'B' : z >= -0.35 ? 'C+' : z >= -0.8 ? 'C' : z >= -1.2 ? 'D' : 'F'; }
+function analysis(D){
+  const rows = D.order.map(id => { const R = rosterOf(D, id), mt = flMatch(R), used = new Set(Object.values(mt.slotP).map(p => p.pid)), bench = R.filter(p => !used.has(p.pid)).sort((a, b) => b.pr - a.pr); return { id, R, mt, bench, val: mt.val + 0.25 * bench.slice(0, 3).reduce((s, p) => s + p.pr, 0) }; });
+  const mean = rows.reduce((s, r) => s + r.val, 0) / rows.length, sd = Math.sqrt(rows.reduce((s, r) => s + (r.val - mean) ** 2, 0) / rows.length); const sd2 = Math.max(sd, mean * 0.04); rows.forEach(r => { r.z = (r.val - mean) / sd2; r.g = grade(r.z); });
+  const dv = D.picks.map(k => ({ k, p: P(k.pid), d: k.n - P(k.pid).rk })).filter(x => x.p); const steals = dv.slice().sort((a, b) => b.d - a.d).slice(0, 5), reach = dv.slice().sort((a, b) => a.d - b.d).slice(0, 5);
+  return { rows, steals, reach };
+}
+function recap(D){
+  const A = analysis(D), mm = me(); const byId = {}; A.rows.forEach(r => byId[r.id] = r); const ord = A.rows.slice().sort((a, b) => b.val - a.val);
+  const pk = x => `<div class="lead"><span>${faceH(x.p)}</span><span><b>${esc(x.p.name)}</b><br><small class="muted">#${x.k.n} pick by ${esc(mem(D, x.k.mid).team)} · ranked ${x.p.rk}</small></span><span class="v">${x.d > 0 ? '+' : ''}${x.d}</span></div>`;
+  return `<div class="dh done"><div class="dh1"><span class="dpill ok">DRAFT COMPLETE</span><div class="dteam"><div><b>Draft results</b><small>${D.size} teams · ${D.rounds} rounds · grades compare each team's best lineup and depth</small></div></div><div class="ctl"><button class="btn sm" onclick="UI.recap=false;render()">‹ Back to the board</button><button class="btn sm" onclick="cp(exportText(),this)">Copy results</button><button class="btn sm" onclick="dlCsv()">Download CSV</button></div></div></div>
+  <div class="grades" style="margin-top:14px">${ord.map((r, i) => { const m = mem(D, r.id), slots = STARTSL.map(sl => { const p = r.mt.slotP[sl]; return `<div class="rr"><span class="sl">${sl[0] === 'U' ? 'UTIL' : sl}</span><span class="pp">${p ? esc(p.name) : '<span class="faint">Empty</span>'}</span><small class="muted">${p ? p.fp : ''}</small></div>`; }).join(''); return `<div class="card gc"><div class="gh"><div><b>${i + 1}. ${esc(m.team)}${r.id === mm ? '<span class="tag you">You</span>' : ''}</b><br><small class="muted">${esc(m.human ? m.owner : 'Computer team')} · ${r1(r.mt.val)} fp/g starters</small></div><span class="grade">${r.g}</span></div>${slots}${r.bench.map(p => `<div class="rr bn"><span class="sl">BN</span><span class="pp">${esc(p.name)}</span><small class="muted">${p.fp}</small></div>`).join('')}</div>`; }).join('')}</div>
+  <div class="grid2" style="margin-top:14px"><div class="card"><div class="ch"><h3>Biggest steals</h3></div>${A.steals.map(pk).join('')}</div><div class="card"><div class="ch"><h3>Biggest reaches</h3></div>${A.reach.map(pk).join('')}</div></div>`;
+}
+function exportText(){ const D = NET.D; const lines = [`${'Hoop Land Draft'} ${D.code} · ${D.size} teams · ${D.rounds} rounds`, '']; for (let r = 0; r < D.rounds; r++) { lines.push('Round ' + (r + 1)); D.picks.slice(r * D.size, (r + 1) * D.size).forEach(k => { const p = P(k.pid); lines.push(`  ${k.n}. ${mem(D, k.mid).team}: ${p.name} (${p.pos.replace(/,/g, '/')}, ${p.tm})`); }); } const A = analysis(D); lines.push('', 'Grades'); A.rows.slice().sort((a, b) => b.val - a.val).forEach(r => lines.push(`  ${r.g}  ${mem(D, r.id).team}`)); return lines.join('\n'); }
+function dlCsv(){ const D = NET.D; const q = s => '"' + String(s).replace(/"/g, '""') + '"'; const rows = [['Pick', 'Round', 'Team', 'Owner', 'Player', 'Pos', 'NBA team', 'FP/G'].join(',')]; D.picks.forEach(k => { const p = P(k.pid), m = mem(D, k.mid); rows.push([k.n, Math.floor((k.n - 1) / D.size) + 1, q(m.team), q(m.owner), q(p.name), q(p.pos), q(p.tm), p.fp].join(',')); }); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' })); a.download = 'draft-' + D.code + '.csv'; a.click(); }
+// ---- boot ----
+window.HLB_SAVES = list => { UI.saves = Array.isArray(list) ? list : []; render(); };
+builtinPool();
+(function boot(){
+  if (!resume()) render();
+  const s = document.createElement('script'); s.src = 'saves.js?t=' + Date.now(); s.onerror = () => {}; document.head.appendChild(s);   // present when this page sits in the Hoop Land mod's Site folder
+})();
+window.addEventListener('hashchange', () => { if (!NET.D) render(); });
+</script></body></html>
